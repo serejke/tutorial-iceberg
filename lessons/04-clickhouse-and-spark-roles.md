@@ -17,7 +17,7 @@ This is the key question. Something needs to:
 - Create snapshots
 - Register metadata with the catalog
 
-As of now, ClickHouse's Iceberg integration is **read-only** — it can query Iceberg tables but can't write them (no creating snapshots, no schema evolution operations, no appends via the Iceberg protocol).
+As of early 2025, ClickHouse's Iceberg integration is **read-only** — it can query Iceberg tables but can't write them (no creating snapshots, no schema evolution operations, no appends via the Iceberg protocol).
 
 So you still need a **writer**. Your options:
 

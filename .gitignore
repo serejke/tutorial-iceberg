@@ -22,5 +22,10 @@ Thumbs.db
 docker-compose.override.yml
 .env.local
 
+# AI agent files (development scaffolding)
+CLAUDE.md
+PLAN.md
+.claude/
+
 # Ralph loop local state
 .claude/ralph-loop.local.md

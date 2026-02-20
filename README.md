@@ -76,6 +76,16 @@ Two protocols with different schemas:
 
 Both partitioned by `truncate(blockSlot, 10000)`.
 
+## Lessons
+
+The [`lessons/`](./lessons/) directory contains notes explaining key concepts:
+
+1. [Schema Evolution](./lessons/01-schema-evolution.md) — what Iceberg solves vs raw Parquet
+2. [Time Travel](./lessons/02-time-travel.md) — snapshots vs raw file directories
+3. [What is Spark?](./lessons/03-what-is-spark.md) — Spark's role with Iceberg
+4. [ClickHouse vs Spark](./lessons/04-clickhouse-and-spark-roles.md) — when you need Spark and when you don't
+5. [Data Formats & Libraries](./lessons/05-data-formats-and-libraries.md) — Parquet, Arrow, and memory handling
+
 ## Troubleshooting
 
 **Services won't start:**

@@ -15,6 +15,10 @@ spark.sql("CREATE NAMESPACE IF NOT EXISTS warehouse")
 print("Namespace 'warehouse' ready")
 
 # --- pump_fun_trades ---
+# USING iceberg: declares this as an Iceberg-managed table (not a plain Hive table).
+# PARTITIONED BY truncate(blockSlot, 10000): groups data into 10K-slot ranges.
+# This is Iceberg's "hidden partitioning" — queries filter on blockSlot directly
+# and Iceberg automatically prunes partitions. No need for explicit partition columns.
 spark.sql("""
     CREATE TABLE IF NOT EXISTS warehouse.pump_fun_trades (
         blockSlot   BIGINT,

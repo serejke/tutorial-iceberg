@@ -8,6 +8,7 @@ Produces incremental batches for two protocols:
 Output goes to MinIO s3://staging/pump_fun/ and s3://staging/pumpamm/.
 """
 
+import io
 import os
 import random
 import hashlib
@@ -153,7 +154,6 @@ def generate_pumpamm_batch(start_slot, slot_range, batch_size):
 
 def upload_parquet(s3_client, table, bucket, key):
     """Write a PyArrow table as Parquet and upload to S3."""
-    import io
     buf = io.BytesIO()
     pq.write_table(table, buf)
     buf.seek(0)

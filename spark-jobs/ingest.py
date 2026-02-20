@@ -1,7 +1,7 @@
 """Ingest Parquet batches from MinIO staging into Iceberg tables.
 
-Reads from s3a://staging/pump_fun/ and s3a://staging/pumpamm/,
-appends each batch file as a separate Iceberg snapshot.
+Reads all Parquet files from s3a://staging/pump_fun/ and s3a://staging/pumpamm/,
+and appends each protocol's data as a single Iceberg snapshot.
 """
 from pyspark.sql import SparkSession
 

@@ -10,13 +10,10 @@ Steps:
   3. Show the snapshot history
   4. Query the table as of different snapshots
 """
-import os
 import random
 import datetime
-import io
 
 import pyarrow as pa
-import pyarrow.parquet as pq
 from pyspark.sql import SparkSession
 
 spark = SparkSession.builder.getOrCreate()
