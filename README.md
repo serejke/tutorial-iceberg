@@ -103,3 +103,7 @@ Run `make generate` first to create Parquet files in MinIO.
 
 **Port conflicts:**
 Check if ports 9000, 9001, 8181, or 4040 are in use. Stop conflicting services or modify ports in `docker-compose.yml`.
+
+## See Also
+
+- [Data Engineering Principles](https://github.com/serejke/book-data-engineering) — a comprehensive reference book for experienced software engineers transitioning into data engineering
