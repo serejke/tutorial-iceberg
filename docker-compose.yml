@@ -1,0 +1,77 @@
+services:
+  minio:
+    image: minio/minio
+    container_name: iceberg-minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-admin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-password}
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # One-time init container: creates the warehouse bucket in MinIO
+  minio-init:
+    image: minio/mc
+    container_name: iceberg-minio-init
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+        mc alias set minio http://minio:9000 $${MINIO_ROOT_USER} $${MINIO_ROOT_PASSWORD};
+        mc mb minio/warehouse --ignore-existing;
+        mc mb minio/staging --ignore-existing;
+        echo 'Buckets created successfully';
+      "
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-admin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-password}
+
+  catalog:
+    image: apache/iceberg-rest-fixture:latest
+    container_name: iceberg-catalog
+    ports:
+      - "8181:8181"
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-admin}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-password}
+      AWS_REGION: us-east-1
+      CATALOG_WAREHOUSE: s3://warehouse/
+      CATALOG_IO__IMPL: org.apache.iceberg.aws.s3.S3FileIO
+      CATALOG_S3_ENDPOINT: http://minio:9000
+    depends_on:
+      minio:
+        condition: service_healthy
+
+  spark:
+    build:
+      context: ./services/spark
+    container_name: iceberg-spark
+    ports:
+      - "4040:4040"
+      - "8080:8080"
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-admin}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-password}
+      AWS_REGION: us-east-1
+    volumes:
+      - ./spark-jobs:/opt/spark/work/spark-jobs:ro
+      - ./demos:/opt/spark/work/demos:ro
+    depends_on:
+      minio:
+        condition: service_healthy
+      catalog:
+        condition: service_started
+    # Keep the container running so we can exec spark-submit into it
+    entrypoint: ["bash", "-c", "echo 'Spark container ready' && tail -f /dev/null"]
+
+volumes:
+  minio_data:

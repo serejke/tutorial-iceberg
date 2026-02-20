@@ -17,35 +17,35 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 
 ### 1.2 MinIO service
 
-- [ ] Add MinIO to `docker-compose.yml` with ports 9000/9001
-- [ ] Configure persistent volume
-- [ ] Add health check
+- [x] Add MinIO to `docker-compose.yml` with ports 9000/9001
+- [x] Configure persistent volume
+- [x] Add health check
 - [ ] Verify: `make up` starts MinIO, console accessible at localhost:9001
 
 ### 1.3 Iceberg REST Catalog service
 
-- [ ] Add REST catalog to `docker-compose.yml` (tabulario/iceberg-rest)
-- [ ] Configure to use MinIO as storage backend
-- [ ] Set dependency on MinIO
+- [x] Add REST catalog to `docker-compose.yml` (apache/iceberg-rest-fixture)
+- [x] Configure to use MinIO as storage backend
+- [x] Set dependency on MinIO
 - [ ] Verify: catalog responds on port 8181
 
 ### 1.4 Spark service
 
-- [ ] Create `services/spark/Dockerfile` with Spark + Iceberg JARs
-- [ ] Add Spark to `docker-compose.yml`
-- [ ] Configure Spark to use REST catalog and MinIO (S3A)
-- [ ] Mount `spark-jobs/` and `demos/` into container
+- [x] Create `services/spark/Dockerfile` with Spark + Iceberg JARs
+- [x] Add Spark to `docker-compose.yml`
+- [x] Configure Spark to use REST catalog and MinIO (S3A)
+- [x] Mount `spark-jobs/` and `demos/` into container
 - [ ] Verify: `spark-submit --version` works inside container
 
 ### 1.5 Makefile (infrastructure targets)
 
-- [ ] `make up` — start all services
-- [ ] `make down` — stop services
-- [ ] `make clean` — down + remove volumes
-- [ ] `make status` — show service status
-- [ ] `make spark-shell` — open PySpark shell
-- [ ] `make minio-ui` — print MinIO URL and credentials
-- [ ] `make help` — list all targets
+- [x] `make up` — start all services
+- [x] `make down` — stop services
+- [x] `make clean` — down + remove volumes
+- [x] `make status` — show service status
+- [x] `make spark-shell` — open PySpark shell
+- [x] `make minio-ui` — print MinIO URL and credentials
+- [x] `make help` — list all targets
 
 ### 1.6 End-to-end smoke test
 
