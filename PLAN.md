@@ -117,16 +117,16 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 
 ### 4.1 Query script
 
-- [ ] Create `spark-jobs/query.py`
-- [ ] Count trades per protocol
-- [ ] Top traders by volume
-- [ ] Trades in a specific slot range (partition pruning)
-- [ ] Print results to stdout
+- [x] Create `spark-jobs/query.py`
+- [x] Count trades per protocol
+- [x] Top traders by volume
+- [x] Trades in a specific slot range (partition pruning)
+- [x] Print results to stdout
 
 ### 4.2 Makefile target
 
-- [ ] `make query` — runs query examples
-- [ ] Verify output is readable and correct
+- [x] `make query` — runs query examples
+- [x] Verify output is readable and correct
 
 ---
 
