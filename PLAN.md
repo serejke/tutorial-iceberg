@@ -10,10 +10,10 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 
 ### 1.1 Create directory structure
 
-- [ ] Create `services/minio/`, `services/spark/`, `services/catalog/`
-- [ ] Create `generator/`, `spark-jobs/`, `demos/`
-- [ ] Create `.env` with default config vars
-- [ ] Create `.gitignore`
+- [x] Create `services/minio/`, `services/spark/`, `services/catalog/`
+- [x] Create `generator/`, `spark-jobs/`, `demos/`
+- [x] Create `.env` with default config vars
+- [x] Create `.gitignore`
 
 ### 1.2 MinIO service
 
