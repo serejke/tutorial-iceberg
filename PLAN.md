@@ -195,18 +195,18 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 
 ### 8.1 Full run verification
 
-- [ ] `make clean && make up && make generate-and-ingest && make demo-all`
-- [ ] All demos run without errors
-- [ ] Output is clear and educational
+- [x] `make clean && make up && make generate-and-ingest && make demo-all`
+- [x] All demos run without errors
+- [x] Output is clear and educational
 
 ### 8.2 make demo-all
 
-- [ ] `make demo-all` runs all three demos sequentially
+- [x] `make demo-all` runs all three demos sequentially
 
 ### 8.3 README.md
 
-- [ ] Prerequisites (Docker, Docker Compose, make)
-- [ ] Quick start (3 commands to see it working)
-- [ ] Architecture overview (reference SPEC.md)
-- [ ] Available make targets
-- [ ] Troubleshooting common issues
+- [x] Prerequisites (Docker, Docker Compose, make)
+- [x] Quick start (3 commands to see it working)
+- [x] Architecture overview (reference SPEC.md)
+- [x] Available make targets
+- [x] Troubleshooting common issues
