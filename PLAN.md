@@ -153,20 +153,20 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 
 ### 6.1 Schema evolution demo script
 
-- [ ] Create `demos/schema_evolution.py`
-- [ ] Start with base pump_fun_trades schema
-- [ ] Ingest some data
-- [ ] Add column `priceUsd` (double) via ALTER TABLE
-- [ ] Query old data — show priceUsd is null
-- [ ] Ingest new data with priceUsd populated
-- [ ] Query all data — show mixed null/non-null
-- [ ] Demonstrate column rename
-- [ ] Print clear explanations at each step
+- [x] Create `demos/schema_evolution.py`
+- [x] Start with base pump_fun_trades schema
+- [x] Ingest some data
+- [x] Add column `priceUsd` (double) via ALTER TABLE
+- [x] Query old data — show priceUsd is null
+- [x] Ingest new data with priceUsd populated
+- [x] Query all data — show mixed null/non-null
+- [x] Demonstrate column rename
+- [x] Print clear explanations at each step
 
 ### 6.2 Makefile target
 
-- [ ] `make demo-schema-evolution`
-- [ ] Verify: output demonstrates null backfill and new column
+- [x] `make demo-schema-evolution`
+- [x] Verify: output demonstrates null backfill and new column
 
 ---
 
