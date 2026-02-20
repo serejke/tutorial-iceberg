@@ -60,24 +60,24 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 
 ### 2.1 Generator script
 
-- [ ] Create `generator/generate.py`
-- [ ] Implement PumpFun trade generation (schema: blockSlot, txIndex, trader, inMint, outMint, inAmount, outAmount, timestamp)
-- [ ] Implement PUMPAMM trade generation (adds: poolAddress, fee, sqrtPrice)
-- [ ] Generate realistic fake data (random wallets, mints, amounts, sequential slots)
-- [ ] Output Parquet files per batch: `staging/pump_fun/batch_SSSSSS_EEEEEE.parquet`
-- [ ] Read config from env vars: BATCH_SIZE, NUM_BATCHES, START_SLOT, SLOT_RANGE
+- [x] Create `generator/generate.py`
+- [x] Implement PumpFun trade generation (schema: blockSlot, txIndex, trader, inMint, outMint, inAmount, outAmount, timestamp)
+- [x] Implement PUMPAMM trade generation (adds: poolAddress, fee, sqrtPrice)
+- [x] Generate realistic fake data (random wallets, mints, amounts, sequential slots)
+- [x] Output Parquet files per batch: `staging/pump_fun/batch_SSSSSS_EEEEEE.parquet`
+- [x] Read config from env vars: BATCH_SIZE, NUM_BATCHES, START_SLOT, SLOT_RANGE
 
 ### 2.2 Generator Dockerfile
 
-- [ ] Create `generator/Dockerfile` (Python 3.11 + pyarrow)
-- [ ] Create `generator/requirements.txt`
-- [ ] Add generator service to `docker-compose.yml` (depends on MinIO)
-- [ ] Generator writes to MinIO via boto3/s3fs
+- [x] Create `generator/Dockerfile` (Python 3.11 + pyarrow)
+- [x] Create `generator/requirements.txt`
+- [x] Add generator service to `docker-compose.yml` (depends on MinIO)
+- [x] Generator writes to MinIO via boto3
 
 ### 2.3 Makefile target
 
-- [ ] `make generate` — runs generator container, outputs to MinIO staging/
-- [ ] Verify: after `make generate`, Parquet files visible in MinIO console under staging/
+- [x] `make generate` — runs generator container, outputs to MinIO staging/
+- [x] Verify: after `make generate`, Parquet files visible in MinIO console under staging/
 
 ---
 

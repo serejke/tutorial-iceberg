@@ -32,7 +32,7 @@ minio-ui: ## Print MinIO console URL and credentials
 # --- Data Pipeline ---
 
 generate: ## Generate Parquet batches → MinIO staging/
-	docker compose run --rm generator
+	docker compose --profile generate run --rm --build generator
 
 ingest: ## Ingest all staged batches → Iceberg tables
 	docker compose exec spark /opt/spark/bin/spark-submit /opt/spark/work/spark-jobs/ingest.py

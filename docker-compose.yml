@@ -73,5 +73,25 @@ services:
     # Keep the container running so we can exec spark-submit into it
     entrypoint: ["bash", "-c", "echo 'Spark container ready' && tail -f /dev/null"]
 
+  generator:
+    build:
+      context: ./generator
+    container_name: iceberg-generator
+    environment:
+      BATCH_SIZE: ${BATCH_SIZE:-1000}
+      NUM_BATCHES: ${NUM_BATCHES:-10}
+      START_SLOT: ${START_SLOT:-0}
+      SLOT_RANGE: ${SLOT_RANGE:-10000}
+      S3_ENDPOINT: http://minio:9000
+      S3_ACCESS_KEY: ${S3_ACCESS_KEY:-admin}
+      S3_SECRET_KEY: ${S3_SECRET_KEY:-password}
+    depends_on:
+      minio:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    profiles:
+      - generate
+
 volumes:
   minio_data:
