@@ -20,14 +20,14 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 - [x] Add MinIO to `docker-compose.yml` with ports 9000/9001
 - [x] Configure persistent volume
 - [x] Add health check
-- [ ] Verify: `make up` starts MinIO, console accessible at localhost:9001
+- [x] Verify: `make up` starts MinIO, console accessible at localhost:9001
 
 ### 1.3 Iceberg REST Catalog service
 
 - [x] Add REST catalog to `docker-compose.yml` (apache/iceberg-rest-fixture)
 - [x] Configure to use MinIO as storage backend
 - [x] Set dependency on MinIO
-- [ ] Verify: catalog responds on port 8181
+- [x] Verify: catalog responds on port 8181
 
 ### 1.4 Spark service
 
@@ -35,7 +35,7 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 - [x] Add Spark to `docker-compose.yml`
 - [x] Configure Spark to use REST catalog and MinIO (S3A)
 - [x] Mount `spark-jobs/` and `demos/` into container
-- [ ] Verify: `spark-submit --version` works inside container
+- [x] Verify: `spark-submit --version` works inside container
 
 ### 1.5 Makefile (infrastructure targets)
 
@@ -49,10 +49,10 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 
 ### 1.6 End-to-end smoke test
 
-- [ ] `make up` brings up all 3 services healthy
-- [ ] Spark can connect to REST catalog and list (empty) namespaces
-- [ ] MinIO console is browsable
-- [ ] `make down` && `make clean` tears everything down cleanly
+- [x] `make up` brings up all 3 services healthy
+- [x] Spark can connect to REST catalog and list (empty) namespaces
+- [x] MinIO console is browsable
+- [x] `make down` && `make clean` tears everything down cleanly
 
 ---
 
