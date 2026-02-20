@@ -85,31 +85,31 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 
 ### 3.1 Table creation script
 
-- [ ] Create `spark-jobs/create_tables.py`
-- [ ] Create `warehouse` namespace in REST catalog
-- [ ] Create `warehouse.pump_fun_trades` with correct schema + truncate(blockSlot, 10000) partitioning
-- [ ] Create `warehouse.pumpamm_trades` with correct schema + truncate(blockSlot, 10000) partitioning
-- [ ] Make idempotent (skip if tables exist)
+- [x] Create `spark-jobs/create_tables.py`
+- [x] Create `warehouse` namespace in REST catalog
+- [x] Create `warehouse.pump_fun_trades` with correct schema + truncate(blockSlot, 10000) partitioning
+- [x] Create `warehouse.pumpamm_trades` with correct schema + truncate(blockSlot, 10000) partitioning
+- [x] Make idempotent (skip if tables exist)
 
 ### 3.2 Ingestion script
 
-- [ ] Create `spark-jobs/ingest.py`
-- [ ] Read Parquet files from MinIO staging area
-- [ ] Append to corresponding Iceberg tables (one snapshot per batch file)
-- [ ] Print summary (rows ingested, snapshots created)
+- [x] Create `spark-jobs/ingest.py`
+- [x] Read Parquet files from MinIO staging area
+- [x] Append to corresponding Iceberg tables (one snapshot per batch file)
+- [x] Print summary (rows ingested, snapshots created)
 
 ### 3.3 Makefile targets
 
-- [ ] `make create-tables` — create Iceberg tables
-- [ ] `make ingest` — ingest staged Parquet into Iceberg
-- [ ] `make generate-and-ingest` — generate + create tables + ingest
+- [x] `make create-tables` — create Iceberg tables
+- [x] `make ingest` — ingest staged Parquet into Iceberg
+- [x] `make generate-and-ingest` — generate + create tables + ingest
 
 ### 3.4 End-to-end pipeline test
 
-- [ ] `make clean && make up`
-- [ ] `make generate-and-ingest`
-- [ ] Open spark-shell, query both tables, confirm row counts match generated data
-- [ ] Confirm partitions visible in MinIO under warehouse/
+- [x] `make clean && make up`
+- [x] `make generate-and-ingest`
+- [x] Open spark-shell, query both tables, confirm row counts match generated data
+- [x] Confirm partitions visible in MinIO under warehouse/
 
 ---
 
