@@ -23,6 +23,6 @@ RUN curl -fSL https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-ru
 COPY spark-defaults.conf /opt/spark/conf/spark-defaults.conf
 
 # Install Python dependencies for PySpark scripts
-RUN pip install --no-cache-dir pyarrow
+RUN pip install --no-cache-dir pyarrow pandas
 
 USER spark

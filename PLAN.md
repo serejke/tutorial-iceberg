@@ -134,18 +134,18 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 
 ### 5.1 Time travel demo script
 
-- [ ] Create `demos/time_travel.py`
-- [ ] Clean slate: drop and recreate tables
-- [ ] Ingest batches one-by-one, recording snapshot IDs after each
-- [ ] Query current state (all data)
-- [ ] Query as-of previous snapshots (show fewer rows)
-- [ ] List snapshot history with timestamps and summary
-- [ ] Print clear explanations at each step
+- [x] Create `demos/time_travel.py`
+- [x] Clean slate: drop and recreate tables
+- [x] Ingest batches one-by-one, recording snapshot IDs after each
+- [x] Query current state (all data)
+- [x] Query as-of previous snapshots (show fewer rows)
+- [x] List snapshot history with timestamps and summary
+- [x] Print clear explanations at each step
 
 ### 5.2 Makefile target
 
-- [ ] `make demo-time-travel`
-- [ ] Verify: output shows different row counts per snapshot
+- [x] `make demo-time-travel`
+- [x] Verify: output shows different row counts per snapshot
 
 ---
 
