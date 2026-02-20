@@ -174,20 +174,20 @@ Each phase is a self-contained unit of work. Complete one phase fully before mov
 
 ### 7.1 Partition evolution demo script
 
-- [ ] Create `demos/partition_evolution.py`
-- [ ] Start with truncate(blockSlot, 10000) partitioning
-- [ ] Ingest some batches
-- [ ] Show current partition spec and data files
-- [ ] Evolve to truncate(blockSlot, 5000)
-- [ ] Ingest more batches
-- [ ] Show that old files were NOT rewritten
-- [ ] Query across old + new partitions transparently
-- [ ] Print clear explanations at each step
+- [x] Create `demos/partition_evolution.py`
+- [x] Start with truncate(blockSlot, 10000) partitioning
+- [x] Ingest some batches
+- [x] Show current partition spec and data files
+- [x] Evolve to truncate(blockSlot, 5000)
+- [x] Ingest more batches
+- [x] Show that old files were NOT rewritten
+- [x] Query across old + new partitions transparently
+- [x] Print clear explanations at each step
 
 ### 7.2 Makefile target
 
-- [ ] `make demo-partition-evolution`
-- [ ] Verify: output shows two partition specs, old files untouched
+- [x] `make demo-partition-evolution`
+- [x] Verify: output shows two partition specs, old files untouched
 
 ---
 
